@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sir Lewis Hamilton — Biografi</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --merah:      #e10600;
+      --merah-tua:  #9b0400;
+      --hitam:      #0a0a0a;
+      --hitam-2:    #111111;
+      --abu-tua:    #1c1c1c;
+      --abu:        #2e2e2e;
+      --perak:      #c8c8c8;
+      --perak-muda: #e8e8e8;
+      --putih:      #f8f8f5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--hitam);
+      color: var(--putih);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(225,6,0,0.25);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.15em;
+      color: var(--putih);
+    }
+
+    .nav-logo span { color: var(--merah); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(248,248,245,0.55);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--merah); }
+
+    /* ── HERO ── */
+    .hero {
+      height: 100vh;
+      min-height: 680px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,10,10,0.97) 35%, rgba(10,10,10,0.5) 70%, rgba(10,10,10,0.15) 100%),
+        linear-gradient(to top, rgba(10,10,10,0.8) 0%, transparent 50%),
+        url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTkwJXiHQimXy6aPd-vOfM1ipYYYHtioEDB8Q&s') center/cover no-repeat;
+      animation: zoomHero 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes zoomHero {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+
+    /* racing stripe accent */
+    .hero-stripe {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 38%;
+      width: 3px;
+      background: linear-gradient(180deg, transparent 0%, var(--merah) 30%, var(--merah) 70%, transparent 100%);
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 3rem 5rem;
+      max-width: 700px;
+      animation: slideUp 1.2s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-eyebrow-line { width: 40px; height: 2px; background: var(--merah); }
+
+    .hero-eyebrow span {
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--merah);
+      font-weight: 500;
+    }
+
+    .hero h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 11vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: 0.03em;
+      color: var(--putih);
+      margin-bottom: 0.2em;
+    }
+
+    .hero h1 .nama-depan { display: block; }
+    .hero h1 .nama-belakang {
+      display: block;
+      color: var(--merah);
+      -webkit-text-stroke: 0px;
+    }
+
+    .hero-tagline {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(248,248,245,0.65);
+      margin: 1.5rem 0 2.5rem;
+      max-width: 500px;
+      line-height: 1.6;
+    }
+
+    .hero-chips {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 0.45em 1.2em;
+      background: rgba(225,6,0,0.12);
+      border: 1px solid rgba(225,6,0,0.4);
+      color: var(--merah);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* hero stats strip */
+    .hero-stats {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      background: rgba(10,10,10,0.85);
+    }
+
+    .stat-blok {
+      padding: 1.5rem 2rem;
+      border-right: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .stat-blok:last-child { border-right: none; }
+
+    .stat-angka {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.4rem;
+      color: var(--merah);
+      line-height: 1;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: rgba(248,248,245,0.45);
+      margin-top: 0.3rem;
+    }
+
+    /* ── SECTION BASE ── */
+    .seksi {
+      padding: 7rem 3rem;
+    }
+
+    .inner { max-width: 1100px; margin: 0 auto; }
+
+    .label {
+      font-size: 0.68rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--merah);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+
+    .judul {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      letter-spacing: 0.04em;
+      line-height: 1;
+      color: var(--putih);
+      margin-bottom: 1.2rem;
+    }
+
+    .judul em { color: var(--merah); font-style: normal; }
+
+    .garis {
+      width: 60px; height: 2px;
+      background: var(--merah);
+      margin-bottom: 2.5rem;
+    }
+
+    .teks {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: rgba(248,248,245,0.65);
+      font-weight: 300;
+      max-width: 700px;
+    }
+
+    /* ── MASA KECIL ── */
+    .masa-kecil { background: var(--hitam-2); }
+
+    .masa-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+
+    .foto-wrap {
+      position: relative;
+    }
+
+    .foto-utama {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .foto-aksen {
+      position: absolute;
+      bottom: -1.5rem; right: -1.5rem;
+      background: var(--merah);
+      padding: 1.2rem 1.6rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      color: var(--putih);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--merah);
+      padding: 1rem 0;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3rem;
+      animation: mq 22s linear infinite;
+      width: max-content;
+      white-space: nowrap;
+    }
+
+    @keyframes mq {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .mq-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem;
+      letter-spacing: 0.2em;
+      color: rgba(248,248,245,0.9);
+    }
+
+    .mq-sep { opacity: 0.5; font-size: 0.5rem; }
+
+    /* ── KARIR GRID ── */
+    .karir { background: var(--hitam); }
+
+    .karir-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      margin-top: 3.5rem;
+      background: rgba(255,255,255,0.05);
+    }
+
+    .karir-card {
+      background: var(--hitam);
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.3s;
+    }
+
+    .karir-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--merah);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .karir-card:hover { background: rgba(225,6,0,0.04); }
+    .karir-card:hover::before { transform: scaleX(1); }
+
+    .karir-era {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: rgba(225,6,0,0.2);
+      line-height: 1;
+      margin-bottom: 0.8rem;
+      letter-spacing: 0.05em;
+    }
+
+    .karir-tim {
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--merah);
+      margin-bottom: 0.6rem;
+    }
+
+    .karir-judul {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--putih);
+      margin-bottom: 1rem;
+      line-height: 1.3;
+    }
+
+    .karir-desc {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: rgba(248,248,245,0.55);
+    }
+
+    /* ── REKOR TABEL ── */
+    .rekor { background: var(--hitam-2); }
+
+    .tabel-wrap {
+      margin-top: 3.5rem;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+
+    thead tr {
+      border-bottom: 2px solid var(--merah);
+    }
+
+    thead th {
+      padding: 1rem 1.5rem;
+      text-align: left;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--merah);
+      font-weight: 500;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: background 0.25s;
+    }
+
+    tbody tr:hover { background: rgba(225,6,0,0.05); }
+
+    tbody td {
+      padding: 1.1rem 1.5rem;
+      color: rgba(248,248,245,0.75);
+    }
+
+    tbody td:first-child {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      color: var(--putih);
+    }
+
+    td.highlight {
+      color: var(--merah);
+      font-weight: 500;
+    }
+
+    /* ── VS SCHUMACHER ── */
+    .vs { background: var(--hitam); }
+
+    .vs-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+      align-items: center;
+      margin-top: 3.5rem;
+    }
+
+    .vs-pemain {
+      text-align: center;
+      padding: 3rem 2rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vs-pemain.aktif {
+      border-color: var(--merah);
+      background: rgba(225,6,0,0.04);
+    }
+
+    .vs-pemain.aktif::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--merah);
+    }
+
+    .vs-nama {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.1em;
+      color: var(--putih);
+      margin-bottom: 0.3rem;
+    }
+
+    .vs-sub {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(248,248,245,0.4);
+      margin-bottom: 2rem;
+    }
+
+    .vs-stat-row {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      align-items: baseline;
+    }
+
+    .vs-angka {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.8rem;
+      color: var(--merah);
+      line-height: 1;
+    }
+
+    .vs-pemain:not(.aktif) .vs-angka { color: var(--perak); }
+
+    .vs-metric-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(248,248,245,0.4);
+      margin-bottom: 0.2rem;
+    }
+
+    .vs-vs-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      color: rgba(255,255,255,0.1);
+      text-align: center;
+    }
+
+    .vs-metric-block { margin-bottom: 1.5rem; }
+
+    /* ── MISI SOSIAL ── */
+    .sosial { background: var(--hitam-2); }
+
+    .sosial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .sosial-card {
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .sosial-card:hover {
+      border-color: rgba(225,6,0,0.3);
+      background: rgba(225,6,0,0.03);
+    }
+
+    .sosial-ikon { font-size: 2.2rem; margin-bottom: 1.2rem; }
+
+    .sosial-nama {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      color: var(--putih);
+      margin-bottom: 0.8rem;
+    }
+
+    .sosial-desc {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(248,248,245,0.55);
+    }
+
+    .sosial-angka {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      gap: 2rem;
+    }
+
+    .snum {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      color: var(--merah);
+      line-height: 1;
+    }
+
+    .slabel {
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(248,248,245,0.4);
+      margin-top: 0.2rem;
+    }
+
+    /* ── TIMELINE KARIR AWAL ── */
+    .junior { background: var(--hitam); }
+
+    .tl {
+      position: relative;
+      margin-top: 3.5rem;
+      padding-left: 3rem;
+    }
+
+    .tl::before {
+      content: '';
+      position: absolute;
+      left: 8px; top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, var(--merah) 0%, rgba(225,6,0,0.3) 80%, transparent 100%);
+    }
+
+    .tl-entry {
+      position: relative;
+      margin-bottom: 3rem;
+      opacity: 0;
+      transform: translateX(-20px);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.22,1,.36,1);
+    }
+
+    .tl-entry.visible { opacity: 1; transform: none; }
+
+    .tl-entry::before {
+      content: '';
+      position: absolute;
+      left: -2.65rem; top: 0.5rem;
+      width: 10px; height: 10px;
+      background: var(--merah);
+      border-radius: 50%;
+      border: 2px solid var(--hitam);
+    }
+
+    .tl-tahun {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.2em;
+      color: var(--merah);
+      margin-bottom: 0.3rem;
+    }
+
+    .tl-judul {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      color: var(--putih);
+      margin-bottom: 0.5rem;
+    }
+
+    .tl-isi {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(248,248,245,0.55);
+      max-width: 650px;
+    }
+
+    /* ── KUTIPAN ── */
+    .kutipan-seksi {
+      padding: 8rem 3rem;
+      background: var(--merah-tua);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kutipan-seksi::before {
+      content: '"';
+      position: absolute;
+      top: -4rem; left: 50%;
+      transform: translateX(-50%);
+      font-family: 'DM Serif Display', serif;
+      font-size: 24rem;
+      color: rgba(255,255,255,0.05);
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .kutipan-isi {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 3vw, 2.2rem);
+      font-style: italic;
+      color: var(--putih);
+      max-width: 800px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kutipan-isi strong { font-style: normal; color: rgba(248,248,245,0.9); }
+
+    .kutipan-sumber {
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(248,248,245,0.5);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--hitam);
+      border-top: 2px solid var(--merah);
+      padding: 4rem 3rem 2.5rem;
+      text-align: center;
+    }
+
+    .footer-nama {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 0.15em;
+      color: var(--putih);
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-nama span { color: var(--merah); }
+
+    .footer-sub {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: rgba(248,248,245,0.4);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-nav a {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(248,248,245,0.35);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-nav a:hover { color: var(--merah); }
+
+    .footer-copy {
+      font-size: 0.72rem;
+      color: rgba(248,248,245,0.2);
+    }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s cubic-bezier(.22,1,.36,1);
+    }
+
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero-content { padding: 0 1.5rem 9rem; }
+      .hero-stats { grid-template-columns: repeat(2, 1fr); }
+      .masa-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .foto-acsen { display: none; }
+      .karir-cards { grid-template-columns: 1fr; }
+      .sosial-grid { grid-template-columns: 1fr; }
+      .vs-grid { grid-template-columns: 1fr; }
+      .vs-vs-label { display: none; }
+      .seksi { padding: 5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="nav-logo">Lewis <span>Hamilton</span></div>
+  <ul class="nav-links">
+    <li><a href="#masakecil">Awal Hidup</a></li>
+    <li><a href="#karir">Karir F1</a></li>
+    <li><a href="#rekor">Rekor</a></li>
+    <li><a href="#sosial">Misi Sosial</a></li>
+    <li><a href="#vs">vs Schumacher</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-line"></div>
+      <span>Biografi Lengkap · Sang Arsitek Kecepatan Modern</span>
+    </div>
+    <h1>
+      <span class="nama-depan">Sir Lewis</span>
+      <span class="nama-belakang">Hamilton</span>
+    </h1>
+    <p class="hero-tagline">Dari jalanan Stevenage menuju mahkota dunia — 7 gelar, 105 kemenangan, dan warisan yang melampaui lintasan balap.</p>
+    <div class="hero-chips">
+      <div class="chip">7× Juara Dunia F1</div>
+      <div class="chip">Ferrari 2025–</div>
+      <div class="chip">Mission 44</div>
+      <div class="chip">Lahir 7 Jan 1985</div>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-blok">
+      <div class="stat-angka">105</div>
+      <div class="stat-label">Kemenangan Grand Prix</div>
+    </div>
+    <div class="stat-blok">
+      <div class="stat-angka">104</div>
+      <div class="stat-label">Pole Position</div>
+    </div>
+    <div class="stat-blok">
+      <div class="stat-angka">203</div>
+      <div class="stat-label">Podium</div>
+    </div>
+    <div class="stat-blok">
+      <div class="stat-angka">7</div>
+      <div class="stat-label">Gelar Juara Dunia</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MASA KECIL ── -->
+<section class="seksi masa-kecil" id="masakecil">
+  <div class="inner">
+    <div class="masa-grid">
+      <div class="reveal">
+        <p class="label">Asal Usul</p>
+        <h2 class="judul">Dari <em>Stevenage</em> ke Podium Dunia</h2>
+        <div class="garis"></div>
+        <p class="teks" style="margin-bottom:1.5rem;">
+          Lewis Carl Davidson Hamilton lahir pada 7 Januari 1985. Ayahnya, Anthony Hamilton, merupakan keturunan generasi Windrush dari Grenada — membawa warisan ketangguhan yang kelak menjadi fondasi karir sang pembalap. Ibunya, Carmen Larbalestier, berasal dari kelas pekerja Inggris.
+        </p>
+        <p class="teks" style="margin-bottom:1.5rem;">
+          Masa kecil Hamilton di Stevenage diwarnai oleh rasisme dan perundungan sistemik. Untuk menghadapi tekanan itu, ia mengambil kelas karate dan tinju — dua disiplin yang mengasah koordinasi fisik dan ketangguhan mental, jauh sebelum ia mengenal mesin balap.
+        </p>
+        <p class="teks">
+          Segalanya berubah pada 1991 ketika ayahnya membelikan mobil RC. Dalam beberapa bulan, bocah 6 tahun itu sudah mengalahkan orang dewasa di kompetisi nasional. Di hari ulang tahunnya yang ke-8, Anthony membeli go-kart bekas seharga satu bulan gaji — sambil bekerja hingga empat pekerjaan sekaligus untuk membiayai passion putranya.
+        </p>
+      </div>
+      <div class="foto-wrap reveal">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSCUbc0XHsHZI5PeTtwjABoNBxEW4spYpFNQg&s"
+          alt="Racing heritage"
+          class="foto-utama"
+        />
+        <div class="foto-aksen">Stevenage, 1985</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="mq-item"><span class="mq-sep">◆</span> 7× Juara Dunia</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> 105 Kemenangan</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> McLaren 2007–2012</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Mercedes 2013–2024</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Ferrari 2025–</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Hamilton Commission</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Mission 44</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Sir Lewis Hamilton</div>
+    <!-- ulang -->
+    <div class="mq-item"><span class="mq-sep">◆</span> 7× Juara Dunia</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> 105 Kemenangan</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> McLaren 2007–2012</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Mercedes 2013–2024</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Ferrari 2025–</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Hamilton Commission</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Mission 44</div>
+    <div class="mq-item"><span class="mq-sep">◆</span> Sir Lewis Hamilton</div>
+  </div>
+</div>
+
+<!-- ── KARIR JUNIOR ── -->
+<section class="seksi junior" id="junior">
+  <div class="inner">
+    <div class="reveal">
+      <p class="label">Perjalanan Awal</p>
+      <h2 class="judul">Tangga Menuju <em>Formula 1</em></h2>
+      <div class="garis"></div>
+    </div>
+    <div class="tl">
+      <div class="tl-entry">
+        <div class="tl-tahun">1993 · Karting</div>
+        <div class="tl-judul">Masuk Dunia Balap Kompetitif</div>
+        <p class="tl-isi">Hamilton memulai karir karting dengan helm kuning ikonik — pilihan strategis sang ayah agar Lewis selalu terlihat di antara pembalap lain. Pada usia 10 tahun, ia meraih British Kart Championship.</p>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-tahun">1995 · Autosport Awards</div>
+        <div class="tl-judul">Janji kepada Ron Dennis</div>
+        <p class="tl-isi">Saat sesi tanda tangan, bocah 10 tahun itu dengan berani berkata kepada bos McLaren Ron Dennis: "Saya ingin balapkan mobil Anda suatu hari nanti." Dennis menjawab: "Hubungi saya 9 tahun lagi." — Percakapan yang mengawali program pengembangan pembalap tersukses dalam sejarah F1.</p>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-tahun">1998 · Kontrak McLaren</div>
+        <div class="tl-judul">Pembalap Junior F1 Pertama yang Dikontrak Korporat</div>
+        <p class="tl-isi">Pada usia 13 tahun, Hamilton menandatangani kontrak pengembangan dengan McLaren — menjadikannya pembalap junior pertama yang mendapat dukungan penuh dari tim F1.</p>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-tahun">2003 · Formula Renault</div>
+        <div class="tl-judul">Tahun Terobosan di Mobil Formula</div>
+        <p class="tl-isi">Menjuarai British Formula Renault Championship dengan memenangkan 10 dari 15 balapan yang ia ikuti. Dominasi ini berlanjut ke Formula 3 Euro Series pada 2005, di mana ia memenangkan 15 dari 20 putaran.</p>
+      </div>
+      <div class="tl-entry">
+        <div class="tl-tahun">2006 · GP2</div>
+        <div class="tl-judul">Juara GP2 di Musim Pertama</div>
+        <p class="tl-isi">Balapan untuk ART Grand Prix, Hamilton merebut gelar GP2 di musim rookie-nya — termasuk pemulihan luar biasa dari spin di Istanbul Park untuk finis kedua melalui serangkaian overtake kecepatan tinggi. Pintu menuju F1 sudah terbuka lebar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── KARIR F1 ── -->
+<section class="seksi karir" id="karir">
+  <div class="inner">
+    <div class="reveal">
+      <p class="label">Formula 1</p>
+      <h2 class="judul">Era Demi Era — <em>Mendominasi</em> Lintasan</h2>
+      <div class="garis"></div>
+    </div>
+    <div class="karir-cards reveal">
+
+      <div class="karir-card">
+        <div class="karir-era">2007</div>
+        <div class="karir-tim">McLaren-Mercedes · Debut</div>
+        <div class="karir-judul">Rookie Terbaik dalam Sejarah F1</div>
+        <p class="karir-desc">Debut di GP Australia, mencetak 9 podium berturut-turut — rekor yang belum tertandingi hingga kini. Berduel sengit dengan Fernando Alonso hingga kalah satu poin dari Räikkönen di Ferrari.</p>
+      </div>
+
+      <div class="karir-card">
+        <div class="karir-era">2008</div>
+        <div class="karir-tim">McLaren-Mercedes · Juara Dunia ke-1</div>
+        <div class="karir-judul">Mirakel Interlagos — Juara Termuda Saat Itu</div>
+        <p class="karir-desc">Di tikungan terakhir lap terakhir, Hamilton menyalip Timo Glock yang sedang berjuang untuk finis kelima — merebut gelar dunia dari tangan Felipe Massa. Usia 23 tahun, juara dunia termuda saat itu.</p>
+      </div>
+
+      <div class="karir-card">
+        <div class="karir-era">2014–15</div>
+        <div class="karir-tim">Mercedes · Juara Dunia ke-2 & ke-3</div>
+        <div class="karir-judul">Era Hybrid — Dominasi Tanpa Preseden</div>
+        <p class="karir-desc">Keputusan pindah ke Mercedes terbukti paling brilian dalam sejarah balap. Hamilton meramalkan era hybrid V6 turbo akan didominasi Mercedes — dan ia benar. 11 kemenangan di 2014, lanjut juara 2015.</p>
+      </div>
+
+      <div class="karir-card">
+        <div class="karir-era">2017–20</div>
+        <div class="karir-tim">Mercedes · Juara ke-4, 5, 6, 7</div>
+        <div class="karir-judul">Empat Gelar Beruntun — Melampaui Legenda</div>
+        <p class="karir-desc">Hamilton memecahkan satu per satu rekor Schumacher. Puncaknya: GP Turki 2020 di ban intermediat yang sudah aus dalam kondisi licin — performa yang sering disebut sebagai "magnum opus"-nya.</p>
+      </div>
+
+      <div class="karir-card">
+        <div class="karir-era">2021</div>
+        <div class="karir-tim">Mercedes · Gelar ke-8 Nyaris Diraih</div>
+        <div class="karir-judul">Abu Dhabi — Kontroversi Bersejarah</div>
+        <p class="karir-desc">Duel setengah musim dengan Max Verstappen diakhiri secara kontroversial. Di lap terakhir Abu Dhabi, prosedur safety car yang disengketakan memberi Verstappen kesempatan menyalip Hamilton dan merebut gelar.</p>
+      </div>
+
+      <div class="karir-card">
+        <div class="karir-era">2025–</div>
+        <div class="karir-tim">Scuderia Ferrari</div>
+        <div class="karir-judul">Bergabung dengan Kuda Jingkrak — Impian Seumur Hidup</div>
+        <p class="karir-desc">Pada 1 Februari 2024, Hamilton mengejutkan dunia dengan mengaktifkan klausul lepas dari Mercedes untuk bergabung dengan Ferrari — mempertemukan pembalap tersukses dengan tim paling ikonik dalam sejarah F1.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── REKOR ── -->
+<section class="seksi rekor" id="rekor">
+  <div class="inner">
+    <div class="reveal">
+      <p class="label">Statistik Karir</p>
+      <h2 class="judul">Performa Per <em>Musim</em> di F1</h2>
+      <div class="garis"></div>
+    </div>
+    <div class="tabel-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Musim</th>
+            <th>Tim</th>
+            <th>Menang</th>
+            <th>Posisi Akhir</th>
+            <th>Catatan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>2007</td>
+            <td>McLaren</td>
+            <td>4</td>
+            <td class="highlight">2</td>
+            <td>Rekor menang terbanyak rookie</td>
+          </tr>
+          <tr>
+            <td>2008</td>
+            <td>McLaren</td>
+            <td>5</td>
+            <td class="highlight">🏆 1</td>
+            <td>Juara termuda saat itu (23 thn)</td>
+          </tr>
+          <tr>
+            <td>2009</td>
+            <td>McLaren</td>
+            <td>2</td>
+            <td>5</td>
+            <td>Menang pertama di era KERS</td>
+          </tr>
+          <tr>
+            <td>2010</td>
+            <td>McLaren</td>
+            <td>3</td>
+            <td>4</td>
+            <td>Empat pebalap berebut gelar hingga akhir</td>
+          </tr>
+          <tr>
+            <td>2011</td>
+            <td>McLaren</td>
+            <td>3</td>
+            <td>5</td>
+            <td>15 musim berturut-turut dengan kemenangan</td>
+          </tr>
+          <tr>
+            <td>2012</td>
+            <td>McLaren</td>
+            <td>4</td>
+            <td>4</td>
+            <td>Musim terakhir bersama McLaren</td>
+          </tr>
+          <tr>
+            <td>2013</td>
+            <td>Mercedes</td>
+            <td>1</td>
+            <td>4</td>
+            <td>Musim adaptasi di Mercedes</td>
+          </tr>
+          <tr>
+            <td>2014</td>
+            <td>Mercedes</td>
+            <td>11</td>
+            <td class="highlight">🏆 1</td>
+            <td>Gelar ke-2, era hybrid dimulai</td>
+          </tr>
+          <tr>
+            <td>2015</td>
+            <td>Mercedes</td>
+            <td>10</td>
+            <td class="highlight">🏆 1</td>
+            <td>Gelar ke-3</td>
+          </tr>
+          <tr>
+            <td>2017</td>
+            <td>Mercedes</td>
+            <td>9</td>
+            <td class="highlight">🏆 1</td>
+            <td>Gelar ke-4 — mulai melampaui Senna</td>
+          </tr>
+          <tr>
+            <td>2018</td>
+            <td>Mercedes</td>
+            <td>11</td>
+            <td class="highlight">🏆 1</td>
+            <td>Gelar ke-5</td>
+          </tr>
+          <tr>
+            <td>2019</td>
+            <td>Mercedes</td>
+            <td>11</td>
+            <td class="highlight">🏆 1</td>
+            <td>Gelar ke-6</td>
+          </tr>
+          <tr>
+            <td>2020</td>
+            <td>Mercedes</td>
+            <td>11</td>
+            <td class="highlight">🏆 1</td>
+            <td>Gelar ke-7 — menyamai Schumacher</td>
+          </tr>
+          <tr>
+            <td>2021</td>
+            <td>Mercedes</td>
+            <td>8</td>
+            <td>2</td>
+            <td>Kalah kontroversi di Abu Dhabi</td>
+          </tr>
+          <tr>
+            <td>2022</td>
+            <td>Mercedes</td>
+            <td>0</td>
+            <td>6</td>
+            <td>Musim pertama tanpa menang sejak 2009</td>
+          </tr>
+          <tr>
+            <td>2023</td>
+            <td>Mercedes</td>
+            <td>0</td>
+            <td>3</td>
+            <td>Finis ke-3 meski mobil tidak kompetitif</td>
+          </tr>
+          <tr>
+            <td>2025</td>
+            <td>Ferrari</td>
+            <td>TBD</td>
+            <td>TBD</td>
+            <td>Musim perdana bersama Ferrari</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ── VS SCHUMACHER ── -->
+<section class="seksi vs" id="vs">
+  <div class="inner">
+    <div class="reveal">
+      <p class="label">Perdebatan Terbesar</p>
+      <h2 class="judul">Hamilton <em>vs</em> Schumacher</h2>
+      <div class="garis"></div>
+      <p class="teks">Dua pembalap terhebat yang pernah ada — berbagi 7 gelar dunia, namun dipisahkan oleh era, konteks, dan cara mereka mendominasi olahraga.</p>
+    </div>
+    <div class="vs-grid reveal">
+
+      <div class="vs-pemain aktif">
+        <div class="vs-nama">Lewis Hamilton</div>
+        <div class="vs-sub">2007 – Sekarang</div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Gelar Dunia</div>
+          <div class="vs-stat-row"><div class="vs-angka">7</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Total Kemenangan</div>
+          <div class="vs-stat-row"><div class="vs-angka">105</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Pole Position</div>
+          <div class="vs-stat-row"><div class="vs-angka">104</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Podium</div>
+          <div class="vs-stat-row"><div class="vs-angka">203</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Total Poin (asli)</div>
+          <div class="vs-stat-row"><div class="vs-angka">5059</div></div>
+        </div>
+      </div>
+
+      <div class="vs-vs-label">VS</div>
+
+      <div class="vs-pemain">
+        <div class="vs-nama">Michael Schumacher</div>
+        <div class="vs-sub">1991 – 2012</div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Gelar Dunia</div>
+          <div class="vs-stat-row"><div class="vs-angka">7</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Total Kemenangan</div>
+          <div class="vs-stat-row"><div class="vs-angka">91</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Pole Position</div>
+          <div class="vs-stat-row"><div class="vs-angka">68</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Podium</div>
+          <div class="vs-stat-row"><div class="vs-angka">155</div></div>
+        </div>
+        <div class="vs-metric-block">
+          <div class="vs-metric-label">Total Poin (asli)</div>
+          <div class="vs-stat-row"><div class="vs-angka">1566</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── MISI SOSIAL ── -->
+<section class="seksi sosial" id="sosial">
+  <div class="inner">
+    <div class="reveal">
+      <p class="label">Di Luar Lintasan</p>
+      <h2 class="judul">Warisan <em>Sosial</em> & Kemanusiaan</h2>
+      <div class="garis"></div>
+      <p class="teks">Hamilton membuktikan bahwa seorang atlet bisa menjadi agen perubahan struktural — bukan sekadar simbol.</p>
+    </div>
+    <div class="sosial-grid reveal">
+
+      <div class="sosial-card">
+        <div class="sosial-ikon">⚖️</div>
+        <div class="sosial-nama">Hamilton Commission</div>
+        <p class="sosial-desc">Diluncurkan tahun 2020 bersama Royal Academy of Engineering, komisi ini menyelidiki kurangnya representasi kulit hitam di motorsport Inggris. Laporan setebal 184 halaman yang diterbitkan 2021 mengidentifikasi hambatan sistemik mulai dari pendidikan, rekrutmen, hingga elitisme budaya. Hasilnya: Diversity and Inclusion Charter yang ditandatangani semua tim F1 pada 2024.</p>
+        <div class="sosial-angka">
+          <div><div class="snum">184</div><div class="slabel">Halaman Laporan</div></div>
+          <div><div class="snum">2024</div><div class="slabel">Charter Ditandatangani</div></div>
+        </div>
+      </div>
+
+      <div class="sosial-card">
+        <div class="sosial-ikon">🌱</div>
+        <div class="sosial-nama">Mission 44</div>
+        <p class="sosial-desc">Yayasan yang didirikan 2021 dengan komitmen pribadi £20 juta. Fokus pada pemberdayaan anak muda dari latar belakang kurang beruntung, khususnya dalam bidang STEM dan teknik motorsport. Program beasiswa MSc Motorsport bersama Royal Academy of Engineering membuka jalur bagi mahasiswa kulit hitam ke studi pascasarjana teknik balap.</p>
+        <div class="sosial-angka">
+          <div><div class="snum">550K</div><div class="slabel">Anak Muda Dijangkau</div></div>
+          <div><div class="snum">£8 Jt</div><div class="slabel">Hibah Diberikan</div></div>
+          <div><div class="snum">94%</div><div class="slabel">Kepuasan Mitra</div></div>
+        </div>
+      </div>
+
+      <div class="sosial-card">
+        <div class="sosial-ikon">🌍</div>
+        <div class="sosial-nama">X44 & Extreme E / H</div>
+        <p class="sosial-desc">Hamilton mendirikan tim X44 di Extreme E — seri balap off-road elektrik yang berlomba di lingkungan yang terancam untuk menyoroti perubahan iklim. X44 meraih gelar juara 2022 dan Sustainability Award perdana. Kini tim bersiap memasuki Extreme H, seri balap bertenaga hidrogen pertama di dunia.</p>
+        <div class="sosial-angka">
+          <div><div class="snum">2022</div><div class="slabel">Juara Extreme E</div></div>
+          <div><div class="snum">H₂</div><div class="slabel">Hidrogen Era Berikutnya</div></div>
+        </div>
+      </div>
+
+      <div class="sosial-card">
+        <div class="sosial-ikon">🎨</div>
+        <div class="sosial-nama">Mode, Musik & Seni</div>
+        <p class="sosial-desc">Kolaborasi jangka panjang dengan Tommy Hilfiger menghasilkan koleksi TommyXLewis yang mengedepankan material berkelanjutan. Pada 2024, ia berkolaborasi dengan Dior dan direktur artistik Kim Jones untuk koleksi lifestyle — semua tanpa kulit, sesuai komitmen vegannya sejak 2017. Di bawah alias XNDA, ia juga berkarya di dunia musik.</p>
+        <div class="sosial-angka">
+          <div><div class="snum">Dior</div><div class="slabel">Kolaborasi 2024</div></div>
+          <div><div class="snum">XNDA</div><div class="slabel">Alias Musik</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── KUTIPAN ── -->
+<div class="kutipan-seksi">
+  <blockquote class="kutipan-isi reveal">
+    "Biografinya bukan sekadar catatan kemenangan balapan — melainkan narasi seorang pria yang berhasil mendefinisikan ulang batas kemampuan seorang atlet, <strong>di dalam maupun di luar lintasan.</strong>"
+  </blockquote>
+  <p class="kutipan-sumber reveal">— Kesimpulan Biografi Analitik Sir Lewis Hamilton</p>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-nama">Sir Lewis <span>Hamilton</span></div>
+  <p class="footer-sub">Lahir 7 Januari 1985 · Stevenage, Inggris · 7× Juara Dunia Formula 1</p>
+  <div class="footer-nav">
+    <a href="#masakecil">Awal Hidup</a>
+    <a href="#junior">Karir Junior</a>
+    <a href="#karir">F1 Career</a>
+    <a href="#rekor">Statistik</a>
+    <a href="#vs">vs Schumacher</a>
+    <a href="#sosial">Misi Sosial</a>
+  </div>
+  <p class="footer-copy">Dibuat berdasarkan dokumen biografi analitik · Data per April 2026</p>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const els = document.querySelectorAll('.reveal, .tl-entry');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  els.forEach(el => obs.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
